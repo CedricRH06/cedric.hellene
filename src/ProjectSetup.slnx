@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="ProjectSetup.AppHost/ProjectSetup.AppHost.csproj" />
+  <Project Path="ProjectSetup.ServiceDefaults/ProjectSetup.ServiceDefaults.csproj" />
+  <Project Path="ProjectSetup.Shared/ProjectSetup.Shared.csproj" />
+  <Project Path="ProjectSetup.AppApi/ProjectSetup.AppApi.csproj" />
+  <Project Path="ProjectSetup.BackOfficeApi/ProjectSetup.BackOfficeApi.csproj" />
+</Solution>

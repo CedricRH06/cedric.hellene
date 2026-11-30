@@ -1,0 +1,4 @@
+# From ProjectSetup.Shared
+dotnet ef migrations add Init_Identity --context IdentityAppDbContext --output-dir Modules/Identity/Data/Migrations --startup-project ../ProjectSetup.AppApi
+dotnet ef migrations script --context IdentityAppDbContext --idempotent --output Modules/Identity/Data/Migrations/init.sql --startup-project ../ProjectSetup.AppApi
+dotnet ef database update --context IdentityAppDbContext --startup-project ../ProjectSetup.AppApi

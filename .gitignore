@@ -1,0 +1,6 @@
+.vs/
+.aspire/
+bin/
+obj/
+Logs/
+*.db
