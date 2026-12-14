@@ -18,6 +18,7 @@ namespace ProjectSetup.BackOfficeApi.Startups
             services.AddDbContext<IdentityBackOfficeDbContext>(o => o.UseNpgsqlWithModuleHistory(configuration.GetConnectionString("BackOffice"), "Identity"), ServiceLifetime.Scoped);
             services.AddScoped<IdentityAppDbContext>(sp => sp.GetRequiredService<IdentityBackOfficeDbContext>());
             services.AddScoped(typeof(IGuidRepoFactory<>), typeof(IdentityBackOfficeGuidRepoFactory<>));
+            services.AddScoped<IProfilePictureStorage, ProfilePictureStorage>();
             services.AddScoped<IUserService, UserService>();
             services.AddScoped<IRoleService, RoleService>();
         }

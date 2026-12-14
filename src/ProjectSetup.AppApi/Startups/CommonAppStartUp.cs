@@ -1,5 +1,6 @@
 using ProjectSetup.Shared.Modules.Common.Data.Migrations;
 using ProjectSetup.Shared.Modules.Common.Data.Seeding;
+using ProjectSetup.Shared.Modules.Common.Services.Email;
 using ProjectSetup.Shared.Modules.Common.Startups.Base;
 
 namespace ProjectSetup.AppApi.Startups
@@ -10,6 +11,8 @@ namespace ProjectSetup.AppApi.Startups
         public void ConfigureAppServices(IServiceCollection services)
         {
             services.AddMemoryCache();
+            services.Configure<SmtpSettings>(configuration.GetSection(SmtpSettings.SectionName));
+            services.AddScoped<IEmailService, GoogleSmtpEmailService>();
         }
 
         public void ConfigureApp(IApplicationBuilder app)

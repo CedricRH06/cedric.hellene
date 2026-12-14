@@ -14,6 +14,8 @@ namespace ProjectSetup.Shared.Modules.Identity.Domain.Models
 
         public bool Disabled { get; set; }
 
+        public string? ProfilePicture { get; set; }
+
         public DateTime? LastLogin { get; set; }
 
         public ICollection<UserRole> UserRoles { get; set; }

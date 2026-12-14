@@ -46,5 +46,29 @@ namespace ProjectSetup.Shared.Modules.Identity.Services.Role
         Task RestoreAsync(
             Guid id,
             CancellationToken ct = default);
+
+        /// <summary>
+        /// Get active users assigned to the specified role (by id or name).
+        /// </summary>
+        Task<PagedResult<UserViewModel>> GetUsersAsync(
+            Guid? id,
+            string? name,
+            int page,
+            int pageSize,
+            CancellationToken ct = default);
+
+        /// <summary>
+        /// Assign one or more roles to one or more users.
+        /// </summary>
+        Task<UserRoleAssignmentResult> AssignAsync(
+            UserRolesAssignmentInput input,
+            CancellationToken ct = default);
+
+        /// <summary>
+        /// Deactivate one or more role assignments for one or more users.
+        /// </summary>
+        Task<UserRoleAssignmentResult> UnassignAsync(
+            UserRolesAssignmentInput input,
+            CancellationToken ct = default);
     }
 }

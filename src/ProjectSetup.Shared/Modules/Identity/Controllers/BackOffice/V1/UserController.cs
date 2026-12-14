@@ -1,4 +1,5 @@
 using Asp.Versioning;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using ProjectSetup.Shared.Modules.Common.Controllers;
@@ -8,7 +9,7 @@ using ProjectSetup.Shared.Modules.Identity.Services.User;
 
 namespace ProjectSetup.Shared.Modules.Identity.Controllers.BackOffice.V1;
 
-/// <summary>User administration. No authentication yet: add an authentication filter here when SSO is wired.</summary>
+///<summary>User administration. No authentication yet: add an authentication filter here when SSO is wired.</summary>
 [ApiController]
 [ApiVersion("1.0")]
 [Route("api/backoffice/identity/user/v{version:apiVersion}")]
@@ -25,6 +26,10 @@ public class UserController(ILogger<BaseController> logger, IUserService users) 
         return u is null ? NotFound(ApiResponse.Fail($"User {id} not found.", traceId: TraceId)) : Ok(ApiResponse.Ok(u));
     }
 
+    [HttpGet("roles")]
+    public async Task<IActionResult> Roles([FromQuery] Guid id, CancellationToken ct)
+        => Ok(ApiResponse.Ok(await users.GetRolesAsync(id, ct)));
+
     [HttpPost("create")]
     public async Task<IActionResult> Create([FromBody] UserCreateInput input, CancellationToken ct)
         => Ok(ApiResponse.Ok(await users.CreateAsync(input, ct), "User created."));
@@ -38,5 +43,18 @@ public class UserController(ILogger<BaseController> logger, IUserService users) 
     {
         await users.DeleteAsync(id, ct);
         return Ok(ApiResponse.Ok(null, "User deleted."));
+    }
+
+    [HttpPost("profile-picture")]
+    public async Task<IActionResult> UploadProfilePicture([FromQuery] Guid id, IFormFile file, CancellationToken ct)
+        => Ok(ApiResponse.Ok(await users.UploadProfilePictureAsync(id, file, ct), "Profile picture uploaded."));
+
+    [HttpGet("profile-picture")]
+    public async Task<IActionResult> GetProfilePicture([FromQuery] Guid id, CancellationToken ct)
+    {
+        var file = await users.GetProfilePictureAsync(id, ct);
+        return file is null
+            ? NotFound(ApiResponse.Fail($"Profile picture for user {id} not found.", traceId: TraceId))
+            : PhysicalFile(file.Value.FilePath, file.Value.ContentType);
     }
 }

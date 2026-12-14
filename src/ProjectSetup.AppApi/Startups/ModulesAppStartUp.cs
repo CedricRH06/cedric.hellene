@@ -19,6 +19,7 @@ namespace ProjectSetup.AppApi.Startups
         {
             services.AddDbContext<IdentityAppDbContext>(o => o.UseNpgsqlWithModuleHistory(configuration.GetConnectionString("App"), "Identity"), ServiceLifetime.Scoped);
             services.AddScoped(typeof(IGuidRepoFactory<>), typeof(IdentityAppGuidRepoFactory<>));
+            services.AddScoped<IProfilePictureStorage, ProfilePictureStorage>();
             services.AddScoped<IUserService, UserService>();
             services.AddScoped<IRoleService, RoleService>();
             services.AddScoped<IDataSeeder, IdentitySeeder>();

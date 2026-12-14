@@ -13,4 +13,12 @@ namespace ProjectSetup.Shared.Modules.Identity.Domain.ViewModels
 
         public DateTime? ModifiedDate { get; set; }
     }
+
+    public class UserRoleAssignmentResult
+    {
+        public int AssignedCount { get; set; }
+        public int ReactivatedCount { get; set; }
+        public int AlreadyActiveCount { get; set; }
+        public int DeactivatedCount { get; set; }
+    }
 }

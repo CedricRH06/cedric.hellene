@@ -1,4 +1,5 @@
 using Asp.Versioning;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using ProjectSetup.Shared.Modules.Common.Controllers;
@@ -19,5 +20,18 @@ public class UserController(ILogger<BaseController> logger, IUserService users) 
     {
         var u = await users.GetAsync(id, ct);
         return u is null ? NotFound(ApiResponse.Fail($"User {id} not found.", traceId: TraceId)) : Ok(ApiResponse.Ok(u));
+    }
+
+    [HttpPost("profile-picture")]
+    public async Task<IActionResult> UploadProfilePicture([FromQuery] Guid id, IFormFile file, CancellationToken ct)
+        => Ok(ApiResponse.Ok(await users.UploadProfilePictureAsync(id, file, ct), "Profile picture uploaded."));
+
+    [HttpGet("profile-picture")]
+    public async Task<IActionResult> GetProfilePicture([FromQuery] Guid id, CancellationToken ct)
+    {
+        var file = await users.GetProfilePictureAsync(id, ct);
+        return file is null
+            ? NotFound(ApiResponse.Fail($"Profile picture for user {id} not found.", traceId: TraceId))
+            : PhysicalFile(file.Value.FilePath, file.Value.ContentType);
     }
 }

@@ -16,4 +16,14 @@ namespace ProjectSetup.Shared.Modules.Identity.Domain.Inputs
 
     /// <summary>BackOffice PUT update.</summary>
     public class RoleUpdateInput : RoleInput { }
+
+    /// <summary>BackOffice POST assign / unassign roles to users.</summary>
+    public class UserRolesAssignmentInput
+    {
+        [Required, MinLength(1)]
+        public List<Guid> UserIds { get; set; } = [];
+
+        [Required, MinLength(1)]
+        public List<Guid> RoleIds { get; set; } = [];
+    }
 }

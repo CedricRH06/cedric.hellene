@@ -78,4 +78,30 @@ public class RoleController(
             null,
             "Role restored. Previous user-role assignments remain inactive."));
     }
+
+    [HttpGet("users")]
+    public async Task<IActionResult> Users(
+        [FromQuery] Guid? id,
+        [FromQuery] string? name,
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 50,
+        CancellationToken ct = default)
+        => Ok(ApiResponse.Ok(
+            await roles.GetUsersAsync(id, name, page, pageSize, ct)));
+
+    [HttpPost("assign")]
+    public async Task<IActionResult> Assign(
+        [FromBody] UserRolesAssignmentInput input,
+        CancellationToken ct)
+        => Ok(ApiResponse.Ok(
+            await roles.AssignAsync(input, ct),
+            "Roles assigned."));
+
+    [HttpPost("unassign")]
+    public async Task<IActionResult> Unassign(
+        [FromBody] UserRolesAssignmentInput input,
+        CancellationToken ct)
+        => Ok(ApiResponse.Ok(
+            await roles.UnassignAsync(input, ct),
+            "Roles unassigned."));
 }

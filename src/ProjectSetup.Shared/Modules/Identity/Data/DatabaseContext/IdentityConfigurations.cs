@@ -28,6 +28,9 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
             .HasMaxLength(120)
             .IsRequired();
 
+        b.Property(e => e.ProfilePicture)
+            .HasMaxLength(260);
+
         b.HasQueryFilter(e => e.DeletedDate == null);
     }
 }

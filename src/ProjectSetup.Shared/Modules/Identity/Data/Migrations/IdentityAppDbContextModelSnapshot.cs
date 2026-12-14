@@ -85,6 +85,10 @@ namespace ProjectSetup.Shared.Modules.Identity.Data.Migrations
                         .HasMaxLength(120)
                         .HasColumnType("character varying(120)");
 
+                    b.Property<string>("ProfilePicture")
+                        .HasMaxLength(260)
+                        .HasColumnType("character varying(260)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("Email")
